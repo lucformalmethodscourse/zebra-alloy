@@ -1,0 +1,7 @@
+Kids: Bryan, Sean, Tony
+Heroes: Batperson, fSpiderperson, Superperson
+
+1. Bryan likes Spiderperson.
+1. Tony doesn't like Superperson.
+1. The youngest kid likes Spiderperson.
+1. The kid who likes Superperson is 8.
