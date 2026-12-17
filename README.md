@@ -48,3 +48,15 @@ Make target. `check-all` still attempts the remaining models.
 
 The current models are stubs: they generate objects in the puzzle sizes but do
 not encode the clues or declare expected outcomes yet.
+
+### Continuous integration
+
+GitHub Actions runs the Alloy checks on pushes and pull requests, or on manual
+dispatch. To reproduce the CI checks locally with Java 17 or newer, run:
+
+```sh
+make setup && make doctor && make syntax && make check-all
+```
+
+On failure, any available receipts and solutions from `.build/` are uploaded
+to the workflow run as the `alloy-diagnostics` artifact.

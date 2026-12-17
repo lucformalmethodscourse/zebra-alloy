@@ -1,0 +1,50 @@
+# Reuse the local Make targets so CI and developer runs use the same Alloy
+# version, model lists, and expectation checks.
+name: Alloy CI
+
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-models:
+    name: Check Alloy models
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Alloy
+        run: make setup
+
+      - name: Report Java and Alloy versions
+        run: make doctor
+
+      - name: Parse and type-check modules
+        run: make syntax
+
+      - name: Execute all model commands
+        run: make check-all
+
+      - name: Upload Alloy diagnostics
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: alloy-diagnostics
+          path: .build/
+          # Alloy writes under a hidden directory, which uploads skip by default.
+          include-hidden-files: true
+          if-no-files-found: ignore
