@@ -26,6 +26,9 @@ inspectable examples over infrastructure that distracts from the models.
   Express expected outcomes in the specification where supported. Use small,
   reproducible scopes, keep diagnostic output, and check independent models
   even when one fails.
+- Separate structural constraints, puzzle clues, and expected outcomes.
+  Check expected outcomes as consequences of the clues, not as assumptions,
+  and pair those checks with a run that shows the clues are satisfiable.
 
 ## Continuous integration
 

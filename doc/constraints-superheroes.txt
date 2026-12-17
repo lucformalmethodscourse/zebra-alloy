@@ -1,7 +1,11 @@
 Kids: Bryan, Sean, Tony
-Heroes: Batperson, fSpiderperson, Superperson
+Heroes: Batperson, Spiderperson, Superperson
+Ages: 6, 8, 10 (as in notes/superheroes.tla)
+
+Each kid has one age and one favorite hero. Each age and each hero is
+assigned to exactly one kid.
 
 1. Bryan likes Spiderperson.
-1. Tony doesn't like Superperson.
-1. The youngest kid likes Spiderperson.
-1. The kid who likes Superperson is 8.
+2. Tony doesn't like Superperson.
+3. The youngest kid likes Spiderperson.
+4. The kid who likes Superperson is 8.

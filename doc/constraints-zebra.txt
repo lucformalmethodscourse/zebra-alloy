@@ -13,3 +13,11 @@ Kools are smoked in the house next to the house where the horse is kept.
 The Lucky Strike smoker drinks orange juice.
 The Japanese smokes Parliaments.
 The Norwegian lives next to the blue house.
+
+The houses form a row, read from the viewer's left to right. Each house
+has one resident, one color, one drink, one cigarette brand, and one pet.
+The residents' nationalities, colors, drinks, brands, and pets are all
+distinct within their respective categories. Water is the fifth drink and
+the zebra is the fifth pet; neither is assigned to a house by a clue.
+
+Who drinks water? Who owns the zebra?

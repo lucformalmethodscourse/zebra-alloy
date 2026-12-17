@@ -28,7 +28,7 @@ make clean                            # Remove results, keeping the JAR
 ```
 
 `make check MODEL=superheroes` executes all commands for just that model.
-`COMMAND` accepts a zero-based index or a named command such as `showPuzzle`.
+`COMMAND` accepts a zero-based index or a named command such as `solvePuzzle`.
 Use the index for automatically named commands. Use `REPEAT=3` to request up to three solutions per
 command and `FORMAT=text`, `table`, `json`, `xml`, or `none` to choose the output
 format. Each analysis prints its output directory under `.build/`, where Alloy
@@ -48,8 +48,24 @@ an instance, or `expect 0` when it should find none (for example, no
 counterexample to an assertion). An explicit expectation mismatch fails the
 Make target. `check-all` still attempts the remaining models.
 
-The current models are stubs: they generate objects in the puzzle sizes but do
-not encode the clues or declare expected outcomes yet.
+### Exploring the puzzles
+
+Both models separate the puzzle clues from the one-to-one assignment rules.
+The [Zebra clues](doc/constraints-zebra.txt) add a left-to-right house order:
+“immediately to the right” is directional, while “next to” works either way.
+The [Superheroes clues](doc/constraints-superheroes.txt) use the same
+assignment pattern without needing an order. Use text output to see the
+relations in each instance:
+
+```sh
+make run MODEL=zebra FORMAT=text                         # Solve the Zebra puzzle
+make run MODEL=superheroes FORMAT=text                   # Solve the Superheroes puzzle
+make run MODEL=zebra COMMAND=showAssignment FORMAT=text  # Explore a grid without puzzle clues
+```
+
+Both models provide `solvePuzzle` (the default command) and `showAssignment`.
+`make check-all` verifies that each puzzle admits a solution and that no other
+assignment satisfies its clues.
 
 ### Continuous integration
 
