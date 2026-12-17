@@ -12,20 +12,26 @@ permissions:
 
 jobs:
   check-models:
-    name: Check Alloy models
+    name: Check Alloy models (Java ${{ matrix.java }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      # Let each runtime finish so a failure leaves comparable diagnostics.
+      fail-fast: false
+      matrix:
+        # Minimum supported and recommended LTS, respectively.
+        java: ['17', '25']
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Set up Java 17
+      - name: Set up Java ${{ matrix.java }}
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: ${{ matrix.java }}
 
       - name: Set up Alloy
         run: make setup
@@ -43,7 +49,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: alloy-diagnostics
+          name: alloy-diagnostics-java-${{ matrix.java }}
           path: .build/
           # Alloy writes under a hidden directory, which uploads skip by default.
           include-hidden-files: true

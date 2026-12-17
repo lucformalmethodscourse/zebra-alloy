@@ -9,8 +9,10 @@ A simplified version is [available on brainzilla](https://www.brainzilla.com/log
 ## Working with the models
 
 From the project directory, use GNU Make (including macOS Make 3.81), Java 17
-or newer, and `curl` for the initial download. No global Alloy installation is
-needed. The Makefile defaults to Alloy 6.2.0 and the `zebra` model.
+or newer, and `curl` for the initial download. Java 25 LTS is recommended for
+new installations. The terminal workflow requires no particular editor,
+coding assistant, development container, or global Alloy installation. The
+Makefile defaults to Alloy 6.2.0 and the `zebra` model.
 
 ```sh
 make                                  # Show all targets and options
@@ -52,11 +54,14 @@ not encode the clues or declare expected outcomes yet.
 ### Continuous integration
 
 GitHub Actions runs the Alloy checks on pushes and pull requests, or on manual
-dispatch. To reproduce the CI checks locally with Java 17 or newer, run:
+dispatch. The same checks run independently on Temurin 17 (the supported
+minimum) and Temurin 25 (the recommended LTS). To reproduce the checks locally,
+select the Java version you want to test and run:
 
 ```sh
 make setup && make doctor && make syntax && make check-all
 ```
 
 On failure, any available receipts and solutions from `.build/` are uploaded
-to the workflow run as the `alloy-diagnostics` artifact.
+to the workflow run as `alloy-diagnostics-java-17` or
+`alloy-diagnostics-java-25`, depending on which job failed.
